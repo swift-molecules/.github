@@ -1,29 +1,27 @@
-# Swift Primitives
+# Swift Molecules
 
-Atomic building blocks for Swift — Layer 1 of the [Swift Institute](https://github.com/swift-institute) ecosystem.
+Swift packages built from atoms alone — Layer 2 of the [Swift Institute](https://github.com/swift-institute) ecosystem.
 
 ## What this is
 
-Small, composable packages that each model a single domain: buffer, memory, time, geometry, parsing, rendering, async coordination, and many more. Layer 1 depends on nothing outside the Swift standard library — every package is Foundation-free, strictly memory-safe, `~Copyable`-aware, and uses typed throws. Everything in the higher layers of the ecosystem composes against these packages.
+Small, composable packages that each model a single domain: buffers and collections, memory allocation, async coordination, parsing, trees and graphs, symmetry and geometry, and more. A molecule depends only on [swift-atoms](https://github.com/swift-atoms) (Layer 1, what must exist) and on other molecules. The [standards](https://github.com/swift-standards) and [compositions](https://github.com/swift-compositions) layers above build on these packages.
 
 ## Start here
 
 | Package | What it gives you |
 |---|---|
-| [swift-tagged-primitives](https://github.com/swift-primitives/swift-tagged-primitives) | Phantom-typed value wrappers for zero-cost type safety |
-| [swift-async-primitives](https://github.com/swift-primitives/swift-async-primitives) | Raw async coordination — Channel, Broadcast, Semaphore, Mutex, Barrier, Promise — with `~Copyable` support and typed-throws cancellation |
-| [swift-memory-allocation-primitives](https://github.com/swift-primitives/swift-memory-allocation-primitives) | Allocators that carve a memory region into slots — passthrough System, bump Arena, O(1) fixed-size Pool |
-| [swift-builder-primitives](https://github.com/swift-primitives/swift-builder-primitives) | A shared, macro-free result-builder grammar for declarative element collection |
-| [swift-buffer-primitives](https://github.com/swift-primitives/swift-buffer-primitives) | Buffer types for working with contiguous memory |
-| [swift-render-primitives](https://github.com/swift-primitives/swift-render-primitives) | The core render abstractions behind the ecosystem's HTML, SVG, and PDF output |
+| [swift-async-stream](https://github.com/swift-molecules/swift-async-stream) | A concrete, non-erased AsyncSequence type with reactive combinators — merge, zip, debounce, throttle, multicast |
+| [swift-memory-allocation](https://github.com/swift-molecules/swift-memory-allocation) | Allocators that carve a memory region into slots — passthrough System, bump Arena, O(1) fixed-size Pool |
+| [swift-buffer-ring](https://github.com/swift-molecules/swift-buffer-ring) | Circular, count-tracked storage with wrap-around slots and double-ended access |
+| [swift-builder](https://github.com/swift-molecules/swift-builder) | A shared, macro-free result-builder grammar for declarative element collection |
+| [swift-binary-parser](https://github.com/swift-molecules/swift-binary-parser) | Byte-stream deserialization via a defunctionalized parser engine that keeps borrowed byte cursors out of closures |
+| [swift-graph](https://github.com/swift-molecules/swift-graph) | An immutable directed graph with traversals and analyses — DFS, BFS, topological order, SCCs, cycles, reachability |
 
 ## Browse everything
 
-The [repositories tab](https://github.com/orgs/swift-primitives/repositories) lists every package with its description. Narrow it down:
+The [repositories tab](https://github.com/orgs/swift-molecules/repositories) lists every package with its description. Narrow it down:
 
-[buffer](https://github.com/orgs/swift-primitives/repositories?q=buffer) · [memory](https://github.com/orgs/swift-primitives/repositories?q=memory) · [time](https://github.com/orgs/swift-primitives/repositories?q=time) · [geometry](https://github.com/orgs/swift-primitives/repositories?q=geometry) · [parser](https://github.com/orgs/swift-primitives/repositories?q=parser) · [render](https://github.com/orgs/swift-primitives/repositories?q=render) · [async](https://github.com/orgs/swift-primitives/repositories?q=async) · [machine](https://github.com/orgs/swift-primitives/repositories?q=machine)
-
-Packages are ordered in dependency tiers — Tier 0 depends only on the standard library; higher tiers compose lower ones. The full ordering is documented in [Primitives Tiers](https://github.com/swift-primitives/swift-primitives/blob/main/Documentation.docc/Primitives%20Tiers.md).
+[buffer](https://github.com/orgs/swift-molecules/repositories?q=buffer) · [async](https://github.com/orgs/swift-molecules/repositories?q=async) · [tree](https://github.com/orgs/swift-molecules/repositories?q=tree) · [parser](https://github.com/orgs/swift-molecules/repositories?q=parser) · [set](https://github.com/orgs/swift-molecules/repositories?q=set) · [symmetry](https://github.com/orgs/swift-molecules/repositories?q=symmetry) · [geometry](https://github.com/orgs/swift-molecules/repositories?q=geometry) · [memory](https://github.com/orgs/swift-molecules/repositories?q=memory)
 
 ## Conventions
 
@@ -34,11 +32,8 @@ Every package in this organization adheres to a shared set of conventions:
 - **One type per file** — predictable navigation, minimal merge conflicts.
 - **`~Copyable` by default** — types opt into `Copyable`, not out of it.
 - **`~Escapable` for views** — pointer-based views cannot outlive their base.
-- **Foundation-free** — no `import Foundation` anywhere in Layer 1.
 - **Strict memory safety** — enabled on every target; every unsafe-pointer site carries explicit `unsafe` vocabulary.
 - **Multi-target per package** — Core + variants + umbrella; import the narrow variant you need.
-
-Each package ships with a DocC catalog documenting these at type granularity.
 
 ## How to use a package
 
@@ -46,7 +41,7 @@ Each package is a separate Swift Package Manager package with its own repository
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/swift-primitives/swift-tagged-primitives.git", from: "0.1.0")
+    .package(url: "https://github.com/swift-molecules/swift-async-stream.git", branch: "main")
 ]
 ```
 
@@ -54,7 +49,7 @@ See each package's README for current products, platforms, and umbrella-vs-varia
 
 ## Status
 
-Public alpha — packages are stabilising toward a first coordinated milestone.
+Public alpha. Packages are released repository by repository; APIs may change until first tagged releases.
 
 Maintained by [Coen ten Thije Boonkkamp](https://github.com/coenttb) — contributions welcome via pull request.
 
