@@ -1,4 +1,4 @@
-# swift-primitives org-level metadata.
+# swift-molecules org-level metadata.
 #
 # Schema mirrors per-repo .github/metadata.yaml. Per-repo files may declare
 # any subset of these keys; missing keys inherit the org default declared here.
@@ -6,7 +6,7 @@
 # Read by sync-metadata.yml (existing) for description/topics/homepage and by
 # generate-social-preview.yml for socialPreview brand defaults.
 
-description: "Atomic building blocks for Swift."
+description: "Swift packages built from atoms alone."
 homepage: "https://swift-institute.org"
 
 socialPreview:
@@ -14,16 +14,16 @@ socialPreview:
     from: "#D88751"   # bronze gradient top
     to: "#A04A1B"     # bronze gradient bottom
     text: "#A04A1B"   # caption ink
-  caption: "PRIMITIVES"
+  caption: "MOLECULES"
 readme:
   family: G
 
 # Org-account profile fields (display name, description, email, website, X, location).
 # Applied via `gh api -X PATCH /orgs/<org>`; no org-level sync workflow exists yet.
 org:
-  name: "Swift Primitives"
-  description: "Atomic building blocks for Swift — Layer 1 of the Swift Institute ecosystem."
+  name: "Swift Molecules"
+  description: "Swift packages built from atoms alone — Layer 2 of the Swift Institute ecosystem."
   email: "coen@coenttb.com"
-  blog: "https://swift-institute.org"
+  blog: "https://github.com/swift-institute"
   twitter: "coenttb"
   location: "Netherlands"

@@ -1,6 +1,6 @@
 # Brand
 
-The swift-primitives mark: the Swift Institute four-bar pyramid (80/160/240/320 bar
+The swift-molecules mark: the Swift Institute four-bar pyramid (80/160/240/320 bar
 widths, the same geometry as the social-card glyph in
 swift-institute/.github `social-preview/glyph-pyramid.svg`) on the warm-white
 ground `#fbf8f6`, with this org's accent: bronze #c1874c → #7e4d21 (base bar).
