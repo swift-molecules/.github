@@ -3,3 +3,4 @@
 description: "Organization-level community-health defaults for swift-molecules."
 readme:
   family: G
+layer: molecules
